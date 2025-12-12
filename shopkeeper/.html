@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TakeToken – Shopkeeper POS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body{
+        margin:0;
+        font-family:system-ui,sans-serif;
+        background:#f4f4f4;
+    }
+
+    .header{
+        background:#ff9f43;
+        color:white;
+        padding:14px;
+        font-size:20px;
+        font-weight:700;
+        text-align:center;
+    }
+
+    .container{
+        max-width:700px;
+        margin:0 auto;
+        padding:14px;
+    }
+
+    /* 🔍 SEARCH BOX UPR */
+    #searchBox{
+        width:100%;
+        padding:10px 12px;
+        border-radius:8px;
+        border:1px solid #ccc;
+        font-size:15px;
+        margin-bottom:14px;
+    }
+
+    .order-card{
+        background:white;
+        padding:12px;
+        border-radius:10px;
+        margin-bottom:10px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+    }
+
+    .left{
+        width:75%;
+    }
+
+    .order-id{
+        font-size:16px;
+        font-weight:700;
+        color:#ff7b00;
+    }
+
+    .order-items{
+        font-size:13px;
+        margin-top:4px;
+        color:#444;
+    }
+
+    .time{
+        font-size:11px;
+        margin-top:3px;
+        color:#777;
+    }
+
+    /* Compact small button on right side */
+    .btn-complete{
+        background:#28a745;
+        color:white;
+        border:none;
+        padding:6px 10px;
+        border-radius:8px;
+        font-size:12px;
+        cursor:pointer;
+        white-space:nowrap;
+        margin-left:8px;
+    }
+    .btn-complete:hover{
+        background:#1f7e33;
+    }
+
+    .empty{
+        text-align:center;
+        color:#777;
+        margin-top:20px;
+    }
+</style>
+</head>
+
+<body>
+<div class="header">🍽️ TakeToken – Shopkeeper Panel</div>
+
+<div class="container">
+
+    <!-- 🔍 SEARCH ON TOP -->
+    <input type="text" id="searchBox"
+           placeholder="Search Token ID (e.g., TK12345678)"
+           oninput="filterOrders()">
+
+    <div id="orders"></div>
+</div>
+
+<script>
+let allOrders = [];
+
+async function loadOrders(){
+    try{
+        const res = await fetch("php/get_pending_orders_shop.php");
+        const data = await res.json();
+
+        if (!data.success){
+            document.getElementById("orders").innerHTML =
+                "<div class='empty'>Error loading orders</div>";
+            return;
+        }
+
+        allOrders = data.orders;
+        renderOrderList(allOrders);
+
+    }catch(err){
+        document.getElementById("orders").innerHTML =
+            "<div class='empty'>Network error!</div>";
+    }
+}
+
+function renderOrderList(list){
+    const div = document.getElementById("orders");
+    div.innerHTML = "";
+
+    if (list.length === 0){
+        div.innerHTML = "<div class='empty'>No pending orders</div>";
+        return;
+    }
+
+    list.forEach(o=>{
+        const card = document.createElement("div");
+        card.className = "order-card";
+        card.innerHTML = `
+            <div class="left">
+                <div class="order-id">${o.order_id}</div>
+                <div class="order-items">${o.order_name}</div>
+                <div class="time">${o.timestamp}</div>
+            </div>
+
+            <button class="btn-complete" onclick="completeOrder('${o.order_id}')">
+                Complete
+            </button>
+        `;
+        div.appendChild(card);
+    });
+}
+
+function filterOrders(){
+    const q = document.getElementById("searchBox").value.toUpperCase().trim();
+    const filtered = allOrders.filter(o =>
+        o.order_id.toUpperCase().includes(q)
+    );
+    renderOrderList(filtered);
+}
+
+async function completeOrder(orderId){
+    if (!confirm("Mark order " + orderId + " as complete?")) return;
+
+    const res = await fetch("php/complete_order.php", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({order_id:orderId})
+    });
+    const data = await res.json();
+
+    if (data.success){
+        loadOrders();
+    } else {
+        alert("Error: " + data.message);
+    }
+}
+
+loadOrders();
+setInterval(loadOrders, 7000);
+async function searchOrder() {
+    const id = document.getElementById("search-input").value.trim();
+    if (!id) return alert("Enter Order ID");
+
+    const res = await fetch("php/search_order.php?order_id=" + id);
+    const data = await res.json();
+
+    if (!data.success) {
+        alert(data.message);
+        return;
+    }
+
+    showOrderDetails(data.order);
+}
+
+</script>
+
+</body>
+</html>

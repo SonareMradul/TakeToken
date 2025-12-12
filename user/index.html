@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TakeToken – User UI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+
+        body{
+            font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+            min-height:100vh;
+            background:linear-gradient(135deg,#ffe66d,#ff6b6b);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:16px;
+        }
+
+        /* LOGIN CARD */
+        #login-section{
+            width:100%;
+            max-width:430px;
+        }
+
+        .card{
+            background:#fff;
+            padding:24px 18px 20px;
+            width:100%;
+            border-radius:20px;
+            box-shadow:0 18px 35px rgba(0,0,0,0.18);
+            text-align:center;
+        }
+
+        .login-title{
+            font-size:22px;
+            margin-bottom:4px;
+            font-weight:700;
+        }
+
+        .login-sub{
+            font-size:13px;
+            color:#555;
+            margin-bottom:10px;
+        }
+
+        input, select{
+            width:100%;
+            padding:9px 11px;
+            border-radius:12px;
+            border:1px solid #ddd;
+            margin-top:8px;
+            font-size:14px;
+        }
+
+        button{
+            border:none;
+            cursor:pointer;
+        }
+
+        .btn-primary{
+            width:100%;
+            padding:10px;
+            margin-top:12px;
+            border-radius:999px;
+            background:#ff6b6b;
+            color:#fff;
+            font-weight:600;
+            font-size:15px;
+        }
+
+        .btn-primary:active{
+            transform:scale(0.98);
+        }
+
+        .otp-display{
+            display:none;
+            margin-top:10px;
+            padding:8px;
+            border-radius:10px;
+            background:#fff3cd;
+            color:#8a6d3b;
+            font-size:13px;
+            text-align:center;
+        }
+
+        #otp-box{display:none;margin-top:8px;}
+
+        /* ORDER APP SECTION */
+        #order-section{
+            display:none;
+            width:100%;
+            max-width:430px;
+        }
+
+        .app{
+            width:100%;
+            background:#fff;
+            border-radius:20px;
+            padding:18px 18px 90px;
+            box-shadow:0 18px 35px rgba(0,0,0,0.18);
+            position:relative;
+        }
+
+        .top-bar{
+            margin-bottom:10px;
+        }
+
+        .welcome-main{
+            font-size:16px;
+            font-weight:700;
+        }
+
+        .welcome-sub{
+            font-size:13px;
+            color:#555;
+            margin-top:3px;
+        }
+
+        .top-actions{
+            margin-top:9px;
+            display:flex;
+            gap:8px;
+        }
+
+        .btn-chip{
+            flex:1;
+            padding:7px 10px;
+            border-radius:999px;
+            font-size:12px;
+            font-weight:600;
+            border:1px solid #ffe0b2;
+            background:#fff9e6;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:4px;
+        }
+
+        .btn-chip:disabled{
+            opacity:0.6;
+            cursor:not-allowed;
+        }
+
+        label{
+            display:block;
+            margin-top:8px;
+            margin-bottom:2px;
+            font-size:13px;
+            font-weight:600;
+        }
+
+        .btn-add{
+            margin-top:10px;
+            width:100%;
+            padding:9px;
+            border-radius:999px;
+            background:#ff6b6b;
+            color:#fff;
+            font-weight:600;
+            font-size:14px;
+        }
+
+        .btn-add:active{
+            transform:scale(0.98);
+        }
+
+        .cart{
+            margin-top:16px;
+        }
+
+        .cart-title{
+            font-size:15px;
+            font-weight:600;
+            margin-bottom:6px;
+        }
+
+        .empty-cart{
+            font-size:13px;
+            color:#777;
+        }
+
+        .cart-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:8px 10px;
+            border-radius:14px;
+            background:#fff7e6;
+            margin-bottom:8px;
+        }
+
+        .cart-name{
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .cart-price{
+            font-size:12px;
+            color:#ff6b6b;
+        }
+
+        .qty-controls{
+            display:flex;
+            align-items:center;
+            gap:6px;
+        }
+
+        .qty-btn{
+            width:26px;
+            height:26px;
+            border-radius:50%;
+            background:#ffe0b2;
+            font-size:18px;
+            font-weight:700;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .qty-num{
+            min-width:18px;
+            text-align:center;
+            font-size:14px;
+        }
+
+        .bottom-bar{
+            position:absolute;
+            left:0;
+            right:0;
+            bottom:0;
+            padding:10px 16px 14px;
+            background:#ffffffee;
+            border-radius:20px;
+            border-top:1px solid #eee;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:10px;
+        }
+
+        .total-block{
+            font-size:13px;
+            color:#666;
+        }
+
+        .total-value{
+            font-size:17px;
+            font-weight:700;
+            color:#ff6b6b;
+        }
+
+        .btn-pay{
+            flex:1;
+            padding:9px 12px;
+            border-radius:999px;
+            background:#ff6b6b;
+            color:#fff;
+            font-size:15px;
+            font-weight:600;
+        }
+
+        .btn-pay:disabled{
+            background:#ddd;
+            color:#888;
+            cursor:not-allowed;
+        }
+
+        /* OVERLAY (new order + last token) */
+        .overlay{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.6);
+            display:none;
+            justify-content:center;
+            align-items:center;
+            padding:16px;
+            z-index:20;
+        }
+
+        .overlay-box{
+            background:#fff;
+            border-radius:18px;
+            max-width:360px;
+            width:100%;
+            padding:18px 18px 16px;
+            text-align:center;
+        }
+
+        .overlay-title{
+            font-size:20px;
+            margin-bottom:4px;
+        }
+
+        .order-id{
+            font-size:14px;
+            margin-bottom:4px;
+            color:#444;
+        }
+
+        .overlay-items{
+            font-size:13px;
+            color:#555;
+            margin-bottom:4px;
+        }
+
+        .overlay-total{
+            font-size:14px;
+            font-weight:600;
+            color:#ff6b6b;
+            margin-bottom:6px;
+        }
+
+        .quote{
+            font-size:12px;
+            color:#777;
+            margin-bottom:6px;
+        }
+
+        .qr-box{
+            margin:8px 0 12px;
+        }
+
+        .qr-box img{
+            max-width:220px;
+            width:100%;
+            border-radius:12px;
+            border:1px solid #eee;
+        }
+
+        .btn-close{
+            width:100%;
+            padding:8px;
+            border-radius:999px;
+            background:#ff6b6b;
+            color:#fff;
+            font-weight:600;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="login-section">
+    <div class="card">
+        <h2 class="login-title">TakeToken 🍽️</h2>
+        <div class="login-sub">Login with your name & phone. OTP yahi screen par milega 🔐</div>
+
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="text" id="phone" placeholder="Phone Number">
+
+        <button class="btn-primary" onclick="sendOTP()">Get OTP 🔑</button>
+
+        <div id="otp-display" class="otp-display"></div>
+
+        <div id="otp-box">
+            <input type="text" id="otp" placeholder="Enter OTP">
+            <button class="btn-primary" onclick="verifyOTP()">Login ✔️</button>
+        </div>
+    </div>
+</div>
+
+<!-- ORDER SECTION (login ke baad yahi dikhega) -->
+<div id="order-section">
+    <div class="app">
+        <div class="top-bar">
+            <div class="welcome-main" id="welcome-main">
+                Hello Foodie 😋
+            </div>
+            <div class="welcome-sub" id="welcome-sub">
+                Aa gaye phir paise udaane? 💸🔥
+            </div>
+
+            <div class="top-actions">
+                <button id="last-token-btn" class="btn-chip" onclick="showLastToken()" disabled>
+                    📄 View Last Token
+                </button>
+                <button class="btn-chip" onclick="resetCart()">
+                    🧹 Clear Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="form">
+            <label for="category">Category 🍱</label>
+            <select id="category">
+                <option value="">Select category</option>
+                <option value="Snacks">🥪 Snacks</option>
+                <option value="Momos">🥟 Momos</option>
+                <option value="Chinese">🍜 Chinese</option>
+                <option value="Thali">🍛 Thali</option>
+            </select>
+
+            <label for="dish">Dish 🍽️</label>
+            <select id="dish" disabled>
+                <option value="">Select dish</option>
+            </select>
+
+            <button class="btn-add" onclick="addDish()">➕ Add to order</button>
+        </div>
+
+        <div class="cart">
+            <div class="cart-title">Your order 🧾</div>
+            <div id="cart-items" class="empty-cart">No dishes added yet.</div>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="total-block">
+                <div style="font-size:12px;color:#777;">Total</div>
+                <div id="total-amount" class="total-value">₹0</div>
+            </div>
+            <button id="pay-btn" class="btn-pay" onclick="payNow()" disabled>
+                Pay now 💳
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- OVERLAY (new order + last token) -->
+<div id="overlay" class="overlay">
+    <div class="overlay-box">
+        <div id="overlay-title" class="overlay-title">Order Successful 🎉</div>
+        <div id="overlay-order-id" class="order-id"></div>
+        <div id="overlay-items" class="overlay-items"></div>
+        <div id="overlay-total" class="overlay-total"></div>
+        <div id="overlay-quote" class="quote">
+            “Har token ke saath ek naya mood.” 😋
+        </div>
+        <div class="qr-box">
+            <img id="qr-img" alt="QR Code" style="display:none;">
+        </div>
+        <button class="btn-close" onclick="closeOverlay()">Close</button>
+    </div>
+</div>
+
+<script>
+    // ---------- GLOBAL STATE ----------
+    let generatedOTP = null;
+    let loggedCustomerName = "";
+    let lastCustomerID = null;
+    let cart = [];
+
+    // HARD-CODED MENU
+    const menu = {
+        "Snacks": [
+            { name: "Chai", price: 10, availability: "Available" },
+            { name: "Samosa", price: 15, availability: "Available" },
+            { name: "Bread Pakora", price: 20, availability: "Unavailable" },
+            { name: "Kachori", price: 15, availability: "Available" },
+            { name: "Paratha – Mooli", price: 25, availability: "Unavailable" },
+            { name: "Paratha – Gobhi", price: 25, availability: "Available" },
+            { name: "Paratha – Aloo", price: 25, availability: "Available" },
+            { name: "Sev Paratha", price: 30, availability: "Available" },
+            { name: "Chocolate Paratha", price: 35, availability: "Unavailable" }
+        ],
+        "Momos": [
+            { name: "Chocolate Momos", price: 60, availability: "Unavailable" },
+            { name: "Pani Puri Momos", price: 70, availability: "Available" },
+            { name: "Fried Momos", price: 50, availability: "Available" },
+            { name: "Steamed Momos", price: 45, availability: "Available" },
+            { name: "Paneer Tandoori Momos", price: 90, availability: "Unavailable" }
+        ],
+        "Chinese": [
+            { name: "Manchurian Dry", price: 80, availability: "Available" },
+            { name: "Manchurian Gravy", price: 90, availability: "Available" }
+        ],
+        "Thali": [
+            { name: "Plain Thali", price: 80, availability: "Unavailable" },
+            { name: "Acchi Thali", price: 120, availability: "Available" },
+            { name: "Sabse Acchi Thali", price: 160, availability: "Unavailable" },
+            { name: "Ekdam Hi Acchi Thali", price: 200, availability: "Available" },
+            { name: "World Famous Thali", price: 250, availability: "Unavailable" }
+        ]
+    };
+
+    const categorySelect   = document.getElementById("category");
+    const dishSelect       = document.getElementById("dish");
+    const cartContainer    = document.getElementById("cart-items");
+    const totalAmountEl    = document.getElementById("total-amount");
+    const payBtn           = document.getElementById("pay-btn");
+    const lastTokenBtn     = document.getElementById("last-token-btn");
+
+    const overlay          = document.getElementById("overlay");
+    const overlayTitle     = document.getElementById("overlay-title");
+    const overlayOrderId   = document.getElementById("overlay-order-id");
+    const overlayItems     = document.getElementById("overlay-items");
+    const overlayTotal     = document.getElementById("overlay-total");
+    const overlayQuote     = document.getElementById("overlay-quote");
+    const qrImg            = document.getElementById("qr-img");
+
+    // ---------- LOGIN + OTP ----------
+    function sendOTP() {
+        const name  = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+
+        if (!name || !phone) {
+            alert("Please enter name & phone number.");
+            return;
+        }
+
+        generatedOTP      = Math.floor(1000 + Math.random() * 9000);
+        loggedCustomerName = name;
+
+        const otpDisplay = document.getElementById("otp-display");
+        const otpBox     = document.getElementById("otp-box");
+        otpDisplay.style.display = "block";
+        otpDisplay.textContent   = "Your OTP is: " + generatedOTP + " (screen par hi use karna hai)";
+        otpBox.style.display     = "block";
+
+        // Customer ko DB me save + id return
+        fetch("php/store_customer.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, phone })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                lastCustomerID = data.customer_id;
+            } else {
+                alert("Customer save error: " + (data.message || ""));
+            }
+        })
+        .catch(() => {
+            alert("Unable to contact server while saving customer.");
+        });
+    }
+
+    function verifyOTP() {
+        const enteredOtp = document.getElementById("otp").value.trim();
+
+        if (!generatedOTP) {
+            alert("Please click on Get OTP first.");
+            return;
+        }
+        if (enteredOtp != generatedOTP) {
+            alert("Incorrect OTP ❌");
+            return;
+        }
+        if (!lastCustomerID) {
+            alert("Customer ID missing. Try Get OTP again.");
+            return;
+        }
+
+        // Session set in backend
+        fetch("php/set_session.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ customer_id: lastCustomerID })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (!data.success) {
+                alert("Session error: " + (data.message || ""));
+                return;
+            }
+
+            // Login successful → show order UI
+            document.getElementById("login-section").style.display = "none";
+            document.getElementById("order-section").style.display = "block";
+
+            document.getElementById("welcome-main").textContent =
+                "Hello Foodie, " + loggedCustomerName + " 😋";
+            document.getElementById("welcome-sub").textContent =
+                "Aa gaye phir paise udaane? 💸🔥";
+
+            updateLastTokenButton();
+        })
+        .catch(() => {
+            alert("Network error while creating session.");
+        });
+    }
+
+    // ---------- MENU & CART ----------
+    categorySelect.addEventListener("change", () => {
+        const cat = categorySelect.value;
+        dishSelect.innerHTML = '<option value="">Select dish</option>';
+
+        if (!cat || !menu[cat]) {
+            dishSelect.disabled = true;
+            return;
+        }
+
+        menu[cat].forEach(item => {
+            const opt = document.createElement("option");
+            let extra = (item.availability === "Unavailable") ? " (Unavailable)" : "";
+            opt.value = item.name;
+            opt.textContent = `${item.name} – ₹${item.price}${extra}`;
+            dishSelect.appendChild(opt);
+        });
+
+        dishSelect.disabled = false;
+    });
+
+    function addDish() {
+        const cat = categorySelect.value;
+        const dishName = dishSelect.value;
+
+        if (!cat || !dishName) {
+            alert("Please select category & dish 😊");
+            return;
+        }
+
+        const dish = menu[cat].find(d => d.name === dishName);
+        if (!dish) {
+            alert("Something went wrong.");
+            return;
+        }
+
+        if (dish.availability === "Unavailable") {
+            alert(`Sorry! ${dish.name} is currently unavailable 🚫`);
+            return;
+        }
+
+        const existing = cart.find(i => i.name === dish.name);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ name: dish.name, price: dish.price, qty: 1 });
+        }
+        renderCart();
+    }
+
+    function changeQty(index, delta) {
+        const item = cart[index];
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+            cart.splice(index, 1);
+        }
+        renderCart();
+    }
+
+    function resetCart() {
+        cart = [];
+        renderCart();
+    }
+
+    function renderCart() {
+        if (cart.length === 0) {
+            cartContainer.classList.add("empty-cart");
+            cartContainer.textContent = "No dishes added yet.";
+            totalAmountEl.textContent = "₹0";
+            payBtn.disabled = true;
+            return;
+        }
+
+        cartContainer.classList.remove("empty-cart");
+        cartContainer.innerHTML = "";
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            total += item.price * item.qty;
+
+            const div = document.createElement("div");
+            div.className = "cart-item";
+            div.innerHTML = `
+                <div>
+                    <div class="cart-name">${item.name}</div>
+                    <div class="cart-price">₹${item.price} × ${item.qty}</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty(${index}, -1)">−</button>
+                    <div class="qty-num">${item.qty}</div>
+                    <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                </div>
+            `;
+            cartContainer.appendChild(div);
+        });
+
+        totalAmountEl.textContent = "₹" + total;
+        payBtn.disabled = total === 0;
+    }
+
+    // ---------- PAY NOW + LAST TOKEN ----------
+    async function payNow() {
+        if (cart.length === 0) return;
+
+        const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const itemsSummary = cart.map(i => `${i.qty} x ${i.name}`).join(", ");
+
+        try {
+            const res = await fetch("php/create_order.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ items: cart, total: total, summary: itemsSummary })
+            });
+
+            const data = await res.json();
+            if (!data.success) {
+                alert(data.message || "Something went wrong.");
+                return;
+            }
+
+            const orderId = data.order_id;
+            const qrData  = data.qr_data;
+            const qrUrl   = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
+                            encodeURIComponent(qrData);
+
+            saveLastOrder({
+                order_id: orderId,
+                items: itemsSummary,
+                total: total,
+                qr_url: qrUrl
+            });
+
+            showOverlay({
+                title: "Order Successful 🎉",
+                order_id: orderId,
+                items: itemsSummary,
+                total: total,
+                qr_url: qrUrl,
+                quote: "“Har token ke saath ek naya mood.” 😋"
+            });
+
+            cart = [];
+            renderCart();
+            categorySelect.value = "";
+            dishSelect.innerHTML = '<option value="">Select dish</option>';
+            dishSelect.disabled = true;
+
+        } catch (err) {
+            console.error(err);
+            alert("Network error. Please try again.");
+        }
+    }
+
+    function saveLastOrder(order) {
+        localStorage.setItem("tt_last_order", JSON.stringify(order));
+        updateLastTokenButton();
+    }
+
+    function getLastOrder() {
+        const raw = localStorage.getItem("tt_last_order");
+        if (!raw) return null;
+        try { return JSON.parse(raw); } catch { return null; }
+    }
+
+    function updateLastTokenButton() {
+        const order = getLastOrder();
+        lastTokenBtn.disabled = !order;
+    }
+
+    async function showLastToken() {
+        const res = await fetch("php/get_user_orders.php");
+        const data = await res.json();
+
+        if (!data.success) {
+            alert("Error fetching order history.");
+            return;
+        }
+
+        const orders = data.orders;
+        if (orders.length === 0) {
+            alert("You have no past orders 🙂");
+            return;
+        }
+
+        let html = "<h3>Your Order Tokens 🧾</h3><br>";
+
+        orders.forEach(o => {
+            html += `
+            <div style="
+                padding:10px;
+                background:#fff7e6;
+                margin:6px 0;
+                border-radius:10px;
+                cursor:pointer;
+                text-align:left;
+            " onclick="showTokenPopup('${o.order_id}','${o.order_name}','${o.timestamp}','${o.payment_status}')">
+                <b>${o.order_id}</b> <span style="font-size:12px;">(${o.payment_status})</span><br>
+                ${o.order_name}<br>
+                <small>${o.timestamp}</small>
+            </div>
+            `;
+        });
+
+        overlayTitle.textContent   = "Your Tokens 📄";
+        overlayOrderId.innerHTML   = "";
+        overlayItems.innerHTML     = html;
+        overlayTotal.innerHTML     = "";
+        overlayQuote.innerHTML     = "";
+        qrImg.style.display        = "none";
+
+        overlay.style.display = "flex";
+    }
+
+    function showTokenPopup(id, items, time, status) {
+        const qrData = "ORDER:" + id + "|TIME:" + time;
+        const qrUrl  = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
+                       encodeURIComponent(qrData);
+
+        overlayTitle.textContent  = "Order Token 📄";
+        overlayOrderId.textContent= "Order ID: " + id;
+        overlayItems.textContent  = "Items: " + items;
+        overlayTotal.textContent  = "Status: " + status;
+        qrImg.src                 = qrUrl;
+        qrImg.style.display       = "block";
+    }
+
+    function showOverlay({title, order_id, items, total, qr_url, quote}) {
+        overlayTitle.textContent  = title;
+        overlayOrderId.textContent= "Order ID: " + order_id;
+        overlayItems.textContent  = "Items: " + items;
+        overlayTotal.textContent  = "Total: ₹" + total;
+        overlayQuote.textContent  = quote;
+
+        if (qr_url) {
+            qrImg.src           = qr_url;
+            qrImg.style.display = "block";
+        } else {
+            qrImg.style.display = "none";
+        }
+
+        overlay.style.display = "flex";
+    }
+
+    function closeOverlay() {
+        overlay.style.display = "none";
+    }
+
+    // page load pe
+    updateLastTokenButton();
+</script>
+</body>
+</html>
